@@ -28,9 +28,13 @@ modules:
         DOTNET_NOLOGO: '1'
         WEBKIT_FORCE_SANDBOX: '0'
     build-commands:
-      - dotnet restore desktop/src/Nbl.Desktop/Nbl.Desktop.csproj --packages /run/build/NonBlockingLife/nuget-packages -s nuget-sources -r "$RUNTIME"
-      - dotnet restore desktop/src/Nbl.Bridge/Nbl.Bridge.csproj --packages /run/build/NonBlockingLife/nuget-packages -s nuget-sources -r "$RUNTIME"
-      - dotnet publish desktop/src/Nbl.Desktop/Nbl.Desktop.csproj -c Release -r "$RUNTIME" --self-contained true --no-restore -p:PublishAot=false -p:RuntimeIdentifiers="$RUNTIME" -p:RestorePackagesPath=/run/build/NonBlockingLife/nuget-packages -o /app/lib/nonblockinglife
+      - dotnet restore desktop/src/Nbl.Desktop/Nbl.Desktop.csproj --packages /run/build/NonBlockingLife/nuget-packages
+        -s nuget-sources -r "$RUNTIME"
+      - dotnet restore desktop/src/Nbl.Bridge/Nbl.Bridge.csproj --packages /run/build/NonBlockingLife/nuget-packages
+        -s nuget-sources -r "$RUNTIME"
+      - dotnet publish desktop/src/Nbl.Desktop/Nbl.Desktop.csproj -c Release -r "$RUNTIME"
+        --self-contained true --no-restore -p:PublishAot=false -p:RuntimeIdentifiers="$RUNTIME"
+        -p:RestorePackagesPath=/run/build/NonBlockingLife/nuget-packages -o /app/lib/nonblockinglife
       - mkdir -p /app/bin
       - ln -s /app/lib/nonblockinglife/Nbl.Desktop /app/bin/${FLATPAK_ID}
       - install -Dm644 desktop/${FLATPAK_ID}.desktop -t /app/share/applications/
@@ -40,6 +44,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/ychsue/NonBlockingLife/
+        tag: v3.3.2
         commit: 2ca38d9b9d7dba08329a00f1a53a01448c487d1d
         x-checker-data:
           type: git
